@@ -25,14 +25,101 @@ body {
 }
 
 main {
-  max-width: 540px;
+  max-width: 960px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-areas:
+    "heading heading"
+    "status status"
+    "form chirps"
+    ". reload";
+  align-items: start;
   gap: var(--gap);
 }
 
+#heading {
+  grid-area: heading;
+}
+
+.status-message {
+  grid-area: status;
+}
+
+#chirp-form {
+  grid-area: form;
+  position: sticky;
+  top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+#chirp-form input,
+#chirp-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font: inherit;
+}
+
+#chirp-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+#chirp-form input::placeholder,
+#chirp-form textarea::placeholder {
+  color: var(--text-muted);
+}
+
+#chirp-form input:focus,
+#chirp-form textarea:focus {
+  border-color: var(--text-muted);
+  outline: none;
+}
+
+#chirp-form label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.anonymous-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#chirp-form .anonymous-row input[type="checkbox"] {
+  width: auto;
+  padding: 0;
+  accent-color: var(--text-main);
+}
+
+#chirp-form button {
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+#chirp-form button:hover {
+  border-color: var(--text-muted);
+}
+
 #chirps-container {
+  grid-area: chirps;
   display: flex;
   flex-direction: column;
   gap: var(--gap);
@@ -67,6 +154,7 @@ main {
 }
 
 #reload-btn {
+  grid-area: reload;
   align-self: flex-start;
   padding: 0.5rem 1rem;
   background-color: transparent;
@@ -83,4 +171,21 @@ main {
 #reload-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  main {
+    max-width: 540px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "heading"
+      "status"
+      "form"
+      "chirps"
+      "reload";
+  }
+
+  #chirp-form {
+    position: static;
+  }
 }
