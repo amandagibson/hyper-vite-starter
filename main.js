@@ -4,6 +4,8 @@ const reloadBtn = document.querySelector("#reload-btn");
 const chirpsContainer = document.querySelector("#chirps-container");
 const form = document.querySelector("#chirp-form");
 const submitBtn = document.querySelector("#submit-btn");
+const authorName = document.querySelector("#author_name");
+const isAnonymous = document.querySelector("#is_anonymous");
 
 title.textContent = "Hyper Chirp API";
 reloadBtn.textContent = "Load more";
@@ -66,17 +68,14 @@ function createChirpCard(chirp) {
 async function postChirp() {
   const url = "https://hyperchirp.vercel.app/api/chirps";
   const formData = new FormData(form);
+  authorName.required = !isAnonymous.checked;
 
   const payload = {
-    author_name: formData.get("author_name"),
+    author_name: formData.get("author_name") || "Unknown",
     content: formData.get("content"),
-    tag: formData.get("tag"),
+    tag: formData.get("tag") || null,
     is_anonymous: formData.has("is_anonymous"),
   };
-
-  if (payload.is_anonymous == true) {
-    payload.author_name = "Anonymous";
-  }
 
   try {
     const response = await fetch(url, {
@@ -105,15 +104,16 @@ reloadBtn.addEventListener("click", () => {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   submitBtn.disabled = true;
-  statusMsg.textContent = "Submitting chirp...";
+  submitBtn.textContent = "Submitting chirp...";
+
   const result = await postChirp();
   if (result) {
-    statusMsg.textContent = "Chirp submitted successfully!";
+    submitBtn.textContent = "Chirp submitted successfully!";
     form.reset();
     limit += 1;
     showChirps();
   } else {
-    statusMsg.textContent = "Error submitting chirp.";
+    submitBtn.textContent = "Error submitting chirp.";
   }
   submitBtn.disabled = false;
 });
